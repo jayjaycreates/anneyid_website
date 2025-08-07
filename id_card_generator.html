@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ID Card Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+    .container {
+      max-width: 400px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    #id-card {
+      margin-top: 20px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      background: url('your-id-template.jpg') no-repeat center;
+      background-size: cover;
+      height: 250px;
+      position: relative;
+      color: #000;
+    }
+    .field {
+      position: absolute;
+      font-weight: bold;
+    }
+    .name { top: 100px; left: 20px; }
+    .location { top: 130px; left: 20px; }
+    .position { top: 160px; left: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>ID Card Generator</h2>
+    <input type="text" id="name" placeholder="Enter your name">
+    <input type="text" id="location" placeholder="Enter your location">
+    <input type="text" id="position" placeholder="Enter your seller position">
+    <button onclick="generateID()">Generate ID Card</button>
+
+    <div id="id-card">
+      <div class="field name" id="id-name"></div>
+      <div class="field location" id="id-location"></div>
+      <div class="field position" id="id-position"></div>
+    </div>
+  </div>
+
+  <script>
+    function generateID() {
+      document.getElementById('id-name').innerText = document.getElementById('name').value;
+      document.getElementById('id-location').innerText = document.getElementById('location').value;
+      document.getElementById('id-position').innerText = document.getElementById('position').value;
+    }
+  </script>
+</body>
+</html>
